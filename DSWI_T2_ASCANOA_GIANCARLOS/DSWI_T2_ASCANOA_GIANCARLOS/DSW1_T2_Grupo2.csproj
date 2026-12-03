@@ -4,6 +4,9 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>003218a2-763b-45b1-9da5-52ff48e5232d</UserSecretsId>
+    <!-- Ejecuta la app con dotnet.exe (firmado) en lugar de un .exe propio sin firma, que Smart App Control bloquea -->
+    <UseAppHost>false</UseAppHost>
   </PropertyGroup>
 
   <ItemGroup>
