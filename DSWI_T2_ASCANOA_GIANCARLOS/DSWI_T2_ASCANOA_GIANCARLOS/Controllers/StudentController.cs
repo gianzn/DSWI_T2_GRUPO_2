@@ -29,6 +29,15 @@ namespace DSW1_T2_Grupo2.Controllers
             _logger = logger;
         }
 
+        // GET: /Student
+        // Muestra los estudiantes registrados con sus cursos.
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var students = await _studentRepository.GetStudents();
+            return View(students);
+        }
+
         // GET: /Student/Create
         // Consulta los cursos y muestra el formulario vacío.
         [HttpGet]

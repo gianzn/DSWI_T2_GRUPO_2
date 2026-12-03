@@ -14,6 +14,17 @@ namespace DSW1_T2_Grupo2.Repositories
             _context = context;
         }
 
+        // Lista los estudiantes con sus cursos asignados (solo lectura).
+        public async Task<List<Student>> GetStudents()
+        {
+            return await _context.Students
+                .AsNoTracking()
+                .Include(s => s.StudentCourses)
+                    .ThenInclude(sc => sc.Course)
+                .OrderBy(s => s.Id)
+                .ToListAsync();
+        }
+
         public async Task RegistrarEstudiante(
             Student estudiante,
             List<int> cursosIds)
