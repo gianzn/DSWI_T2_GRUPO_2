@@ -1,0 +1,75 @@
+@model DSW1_T2_Grupo2.ViewModels.StudentViewModel
+
+@{
+    ViewData["Title"] = "Registrar estudiante";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7 col-md-9">
+        <h1 class="h3 mb-4">Registrar estudiante</h1>
+
+        @* Mensaje de éxito después de registrar (lo envía el POST) *@
+        @if (TempData["SuccessMessage"] is string successMessage)
+        {
+            <div class="alert alert-success" role="alert">@successMessage</div>
+        }
+
+        @* Errores generales que no pertenecen a un campo (por ejemplo, fallos de la transacción) *@
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+        <form asp-action="Create" method="post" novalidate>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" placeholder="Ej.: María Pía Copello" />
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DateOfBirth" class="form-label"></label>
+                <input asp-for="DateOfBirth" type="date" class="form-control" />
+                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label"></label>
+                <input asp-for="Email" type="email" class="form-control" placeholder="Ej.: mariapia@example.com" />
+                <span asp-validation-for="Email" class="text-danger small"></span>
+            </div>
+
+            <fieldset class="mb-4">
+                <legend class="form-label fs-6">Cursos</legend>
+
+                @if (Model.AvailableCourses.Count == 0)
+                {
+                    <div class="alert alert-warning mb-0">No hay cursos registrados.</div>
+                }
+                else
+                {
+                    @foreach (var course in Model.AvailableCourses)
+                    {
+                        var checkboxId = $"course-{course.Id}";
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox"
+                                   id="@checkboxId"
+                                   name="SelectedCourseIds"
+                                   value="@course.Id"
+                                   checked="@Model.SelectedCourseIds.Contains(course.Id)" />
+                            <label class="form-check-label" for="@checkboxId">
+                                @course.Name
+                                <span class="text-muted small">(@course.Credit créditos)</span>
+                            </label>
+                        </div>
+                    }
+                }
+
+                <span asp-validation-for="SelectedCourseIds" class="text-danger small d-block mt-1"></span>
+            </fieldset>
+
+            <button type="submit" class="btn btn-primary">Registrar estudiante</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
