@@ -1,8 +1,8 @@
-using DSWI_T2_ASCANOA_GIANCARLOS.Models;
+using DSW1_T2_Grupo2.Models;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
-namespace DSWI_T2_ASCANOA_GIANCARLOS.Controllers
+namespace DSW1_T2_Grupo2.Controllers
 {
     public class HomeController : Controller
     {

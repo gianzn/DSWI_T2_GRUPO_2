@@ -1,4 +1,4 @@
-namespace DSWI_T2_ASCANOA_GIANCARLOS.Models
+namespace DSW1_T2_Grupo2.Models
 {
     public class ErrorViewModel
     {

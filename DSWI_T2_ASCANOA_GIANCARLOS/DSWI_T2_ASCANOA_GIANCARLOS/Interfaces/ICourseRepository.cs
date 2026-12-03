@@ -1,9 +1,11 @@
-﻿using DSWI_T2_ASCANOA_GIANCARLOS.Models;
+﻿using DSW1_T2_Grupo2.Models;
+using DSW1_T2_Grupo2.Models;
 
-namespace DSWI_T2_ASCANOA_GIANCARLOS.Interfaces
+namespace DSW1_T2_Grupo2.Interfaces
 {
     public interface ICourseRepository
     {
         Task<List<Course>> GetCourses();
     }
 }
+
