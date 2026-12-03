@@ -17,7 +17,7 @@
         @* Errores generales que no pertenecen a un campo (por ejemplo, fallos de la transacción) *@
         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
 
-        <form asp-action="Create" method="post" novalidate>
+        <form asp-action="Create" method="post" novalidate class="form-card">
             <div class="mb-3">
                 <label asp-for="Name" class="form-label"></label>
                 <input asp-for="Name" class="form-control" placeholder="Ej.: María Pía Copello" />
@@ -36,7 +36,7 @@
                 <span asp-validation-for="Email" class="text-danger small"></span>
             </div>
 
-            <fieldset class="mb-4">
+            <fieldset class="mb-4 course-list">
                 <legend class="form-label fs-6">Cursos</legend>
 
                 @if (Model.AvailableCourses.Count == 0)
