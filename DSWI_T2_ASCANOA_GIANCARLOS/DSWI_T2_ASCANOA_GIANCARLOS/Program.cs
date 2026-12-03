@@ -1,7 +1,6 @@
 using DSW1_T2_Grupo2.Data;
 using DSW1_T2_Grupo2.Interfaces;
 using DSW1_T2_Grupo2.Repositories;
-using DSW1_T2_Grupo2.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
