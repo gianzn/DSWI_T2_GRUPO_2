@@ -1,0 +1,58 @@
+﻿using System;
+using System.Collections.Generic;
+using DSWI_T2_ASCANOA_GIANCARLOS.Models;
+using Microsoft.EntityFrameworkCore;
+
+namespace DSWI_T2_ASCANOA_GIANCARLOS.Data;
+
+public partial class AppDbContext : DbContext
+{
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
+    {
+    }
+
+    public virtual DbSet<Course> Courses { get; set; }
+
+    public virtual DbSet<Student> Students { get; set; }
+
+    public virtual DbSet<StudentCourse> StudentCourses { get; set; }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Course>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Courses__3214EC073507F436");
+
+            entity.Property(e => e.Description).HasMaxLength(255);
+            entity.Property(e => e.Name).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<Student>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Students__3214EC07AB19768B");
+
+            entity.HasIndex(e => e.Email, "UQ__Students__A9D1053450B6E360").IsUnique();
+
+            entity.Property(e => e.Email).HasMaxLength(100);
+            entity.Property(e => e.Name).HasMaxLength(100);
+        });
+
+        modelBuilder.Entity<StudentCourse>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__StudentC__3214EC071998DCE5");
+
+            entity.HasOne(d => d.Course).WithMany(p => p.StudentCourses)
+                .HasForeignKey(d => d.CourseId)
+                .HasConstraintName("FK__StudentCo__Cours__3D5E1FD2");
+
+            entity.HasOne(d => d.Student).WithMany(p => p.StudentCourses)
+                .HasForeignKey(d => d.StudentId)
+                .HasConstraintName("FK__StudentCo__Stude__3C69FB99");
+        });
+
+        OnModelCreatingPartial(modelBuilder);
+    }
+
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+}
