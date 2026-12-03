@@ -1,6 +1,8 @@
 using DSW1_T2_Grupo2.Data;
 using DSW1_T2_Grupo2.Interfaces;
+using DSW1_T2_Grupo2.Mappings;
 using DSW1_T2_Grupo2.Repositories;
+using DSW1_T2_Grupo2.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +20,8 @@ builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 
 // Inyeccion de dependencias - Cursos
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
+builder.Services.AddScoped<CourseService>();
+builder.Services.AddAutoMapper(_ => { }, typeof(AutoMapperProfile).Assembly);
 
 var app = builder.Build();
 
