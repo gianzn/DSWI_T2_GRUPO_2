@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using DSWI_T2_ASCANOA_GIANCARLOS.Models;
+using DSW1_T2_Grupo2.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace DSWI_T2_ASCANOA_GIANCARLOS.Data;
+namespace DSW1_T2_Grupo2.Data;
 
 public partial class AppDbContext : DbContext
 {

@@ -1,9 +1,9 @@
-﻿using DSWI_T2_ASCANOA_GIANCARLOS.Data;
-using DSWI_T2_ASCANOA_GIANCARLOS.Interfaces;
-using DSWI_T2_ASCANOA_GIANCARLOS.Models;
+﻿using DSW1_T2_Grupo2.Data;
+using DSW1_T2_Grupo2.Interfaces;
+using DSW1_T2_Grupo2.Models;
 using Microsoft.EntityFrameworkCore;
 
-namespace DSWI_T2_ASCANOA_GIANCARLOS.Repositories
+namespace DSW1_T2_Grupo2.Repositories
 {
     public class StudentRepository : IStudentRepository
     {

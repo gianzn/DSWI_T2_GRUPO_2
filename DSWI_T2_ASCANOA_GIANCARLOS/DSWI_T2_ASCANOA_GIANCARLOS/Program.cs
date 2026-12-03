@@ -1,41 +1,42 @@
-using DSWI_T2_ASCANOA_GIANCARLOS.Data;
-using DSWI_T2_ASCANOA_GIANCARLOS.Interfaces;
-using DSWI_T2_ASCANOA_GIANCARLOS.Repositories;
+using DSW1_T2_Grupo2.Data;
+using DSW1_T2_Grupo2.Interfaces;
+using DSW1_T2_Grupo2.Repositories;
+using DSW1_T2_Grupo2.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Configuración de servicios MVC
+// Configuracion de servicios MVC
 builder.Services.AddControllersWithViews();
 
-// Conexión a SQL Server con Entity Framework Core
+// Conexion a SQL Server con Entity Framework Core
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Inyección de dependencias - Estudiantes
+// Inyeccion de dependencias - Estudiantes
 builder.Services.AddScoped<IStudentRepository, StudentRepository>();
 
-// Inyección de dependencias - Cursos
+// Inyeccion de dependencias - Cursos
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 
 var app = builder.Build();
 
-// Configuración del manejo de errores
+// Configuracion del manejo de errores
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
 
-// Configuración de solicitudes HTTP
+// Configuracion de solicitudes HTTP
 app.UseHttpsRedirection();
 
 app.UseRouting();
 
 app.UseAuthorization();
 
-// Archivos estáticos
+// Archivos estaticos
 app.MapStaticAssets();
 
 // Rutas para Web API - Pregunta 02
