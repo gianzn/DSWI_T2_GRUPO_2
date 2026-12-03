@@ -29,3 +29,40 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+/* ===== Formulario de registro de estudiantes (Views/Student/Create.cshtml) ===== */
+
+.form-card {
+  background-color: #fff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  padding: 1.75rem;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.05);
+}
+
+/* Cada curso se muestra como una tarjeta seleccionable */
+.course-list .form-check {
+  border: 1px solid #e9ecef;
+  border-radius: 0.375rem;
+  padding: 0.6rem 0.75rem 0.6rem 2.25rem;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.course-list .form-check:has(.form-check-input:checked) {
+  background-color: #e7f1ff;
+  border-color: #86b7fe;
+}
+
+.course-list .form-check-label {
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Resalta en rojo los campos con error (cliente y servidor) */
+.input-validation-error {
+  border-color: #dc3545;
+}
+
+.input-validation-error:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(220, 53, 69, 0.5);
+}
